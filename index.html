@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mi Kit de Productividad Personal: tareas, matriz de Eisenhower, Pomodoro, Active Recall, repetición espaciada, calendario y tablero de proyecto en una sola aplicación.">
+<meta name="theme-color" content="#070a13">
+<title>Mi Kit de Productividad Personal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ PANTALLA DE INICIO ============ -->
+<div id="hero">
+  <div class="hero-scroll">
+  <div class="hero-wrap">
+    <canvas id="heroCanvas" class="hero-canvas" width="340" height="340" aria-hidden="true"></canvas>
+    <div class="hero-text">
+    <div>
+      <p class="eyebrow">Centro de control de productividad</p>
+      <h1 class="hero-title">MI KIT DE<br><span class="grad-text">PRODUCTIVIDAD</span></h1>
+    </div>
+    <p class="hero-sub">Organiza. Aprende. Enfócate. Progresa. <br>Cuatro técnicas que funcionan mejor juntas, en una sola aplicación.</p>
+
+    <div class="hero-pillars">
+      <span class="pillar-chip">🎯 Priorizar</span>
+      <span class="pillar-chip">⏱️ Enfocarse</span>
+      <span class="pillar-chip">🧠 Aprender</span>
+      <span class="pillar-chip">🔄 Recordar</span>
+    </div>
+
+    <div style="display:grid;gap:12px;justify-items:center;width:min(340px,100%)">
+      <label class="field" style="width:100%">
+        <span class="sr-only">Tu nombre</span>
+        <input id="heroName" placeholder="¿Cómo te llamas?" maxlength="24" autocomplete="given-name" style="text-align:center">
+      </label>
+      <button class="btn primary big" id="startBtn">Comenzar mi productividad 🚀</button>
+    </div>
+    <p class="hero-note" style="font-size:12px;color:var(--ink-3);margin:0">Tus datos se guardan solo en este navegador.</p>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ============ APLICACIÓN ============ -->
+<div class="app" id="app">
+
+  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+    <div class="brand">
+      <div class="brand-mark">🚀</div>
+      <div><b>Mi Productividad</b><span>Centro de control</span></div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div class="level-box" id="levelBox"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn hamburger" id="hamburger" aria-label="Abrir menú">☰</button>
+      <div>
+        <h1 id="viewTitle">Centro de control</h1>
+        <div class="sub" id="viewSub">Tu día, en una sola pantalla</div>
+      </div>
+      <div class="top-actions">
+        <button class="mini-timer" id="miniTimer" title="Ir al Pomodoro">
+          <span class="pip"></span><span class="mono" id="miniLabel">25:00</span>
+        </button>
+        <button class="icon-btn" data-act="bell" aria-label="Notificaciones">🔔<span class="dot hidden" id="bellDot"></span></button>
+        <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema">🌙</button>
+        <button class="icon-btn" data-act="new-task" aria-label="Nueva tarea">＋</button>
+      </div>
+    </header>
+
+    <div id="view"></div>
+  </main>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
